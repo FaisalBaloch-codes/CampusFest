@@ -1,0 +1,34 @@
+# Railpack's default PHP Caddyfile, plus the @private block: Caddy ignores .htaccess
+{
+	admin off
+	persist_config off
+	auto_https off
+	{$CADDY_GLOBAL_OPTIONS}
+	log {
+		format json
+		output stderr
+	}
+	frankenphp {
+		{$FRANKENPHP_CONFIG}
+	}
+}
+
+{$CADDY_EXTRA_CONFIG}
+
+:{$PORT:80} {
+	root * /app
+	encode zstd br gzip
+
+	@private path *.sql *.md /logs /logs/* /docs /docs/* /uploads/documents/* /uploads/*.php /uploads/*.phtml /uploads/*.phar /config.php /migrate.php /setup.php /backfill.php /composer.* /railway.json /Caddyfile /.railway/* /.git/* /.env* */.htaccess
+	respond @private 404
+
+	file_server {
+		hide .git
+		hide .env*
+		hide .htaccess
+	}
+
+	{$CADDY_SERVER_EXTRA_DIRECTIVES}
+
+	php_server
+}
