@@ -1,0 +1,80 @@
+# Testing report (27 Dec 2026)
+Apache 2.4, PHP 8.3, MariaDB, headless Chromium on Linux. XAMPP not tested.
+Results below are from the black and gold version (one small CSS fix came after).
+
+- PASS student registration
+- PASS duplicate email or number rejected
+- PASS server validation rejects script in name
+- PASS password stored as bcrypt hash
+- PASS wrong password rejected
+- PASS SQL injection login rejected
+- PASS student login
+- PASS session id regenerated at login
+- PASS admin login
+- PASS student refused at admin login
+- PASS students and guests get 403 on admin pages
+- PASS CSRF: API without token refused
+- PASS CSRF: admin form without token refused
+- PASS student cannot approve
+- PASS PHP disguised as PDF rejected
+- PASS oversized upload rejected
+- PASS rejected uploads leave no registration
+- PASS registration workflow category 1
+- PASS registration workflow category 2
+- PASS registration workflow category 3
+- PASS registration workflow category 4
+- PASS registration workflow category 5
+- PASS registration workflow category 6
+- PASS duplicate registration refused
+- PASS XSS payload escaped in dashboard
+- PASS student cannot cancel another student record
+- PASS student cannot read another document
+- PASS owner can read own document
+- PASS direct document URL blocked by Apache
+- PASS log, SQL and docs blocked by Apache
+- PASS ticket capacity enforced
+- PASS approve and reject
+- PASS notifications created
+- PASS cancel then re-register
+- PASS overlapping stage slot refused
+- PASS later stage slot accepted
+- PASS attendance saved once
+- PASS admin record create and delete
+- PASS CSV reports download
+- PASS deactivated account loses session and login
+- PASS new registrations with uploads
+- PASS seats allocated on approval
+- PASS no duplicate allocation
+- PASS allocation beyond capacity refused and rolled back
+- PASS student sees own seats
+- PASS project document private
+- PASS approved images appear in gallery
+- PASS student cannot upload to gallery
+- PASS fake gallery image refused
+- PASS admin gallery upload
+- PASS admin gallery delete
+- PASS stall application and duplicate refused
+- PASS stall approved
+- PASS allocated stall cannot be taken
+- PASS category create and rename
+- PASS category delete, core protected
+- PASS student blocked from categories
+- PASS leaderboard and rankings show totals
+- PASS registration in a new category
+- PASS admin profile and picture update
+- PASS admin invalid phone refused
+- PASS admin password change
+- PASS student profile and picture update
+- PASS student invalid phone refused
+- PASS student password change
+- PASS new admin password works
+- PASS locked after five failures
+- PASS other accounts not locked
+- PASS lock expires
+- PASS session expires after 30 idle minutes
+- PASS access log appends
+- PASS browser status filter
+- PASS no horizontal overflow []
+- PASS no JavaScript errors []
+
+Not tested: XAMPP, manual seat capacity check, seat backfill with old data, video playback, edit on every module table.
